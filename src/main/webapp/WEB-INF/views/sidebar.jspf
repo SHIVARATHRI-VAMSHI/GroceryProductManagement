@@ -1,0 +1,20 @@
+<aside class="sidebar">
+    <div class="brand"><span class="brand-mark">GM</span> Grocery Manager</div>
+    <div class="sidebar-user">
+        <strong><c:out value="${sessionScope.fullname}"/></strong>
+        <span><c:out value="${sessionScope.role}"/></span>
+    </div>
+    <nav aria-label="Main navigation">
+        <a class="${activePage eq '/dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/products/dashboard">Dashboard</a>
+        <a class="${activePage eq '/list' ? 'active' : ''}" href="${pageContext.request.contextPath}/products/list">All products</a>
+        <c:if test="${sessionScope.role eq 'ADMIN'}">
+            <a class="${activePage eq '/new' ? 'active' : ''}" href="${pageContext.request.contextPath}/products/new">Add product</a>
+            <a class="${activePage eq '/users' ? 'active' : ''}" href="${pageContext.request.contextPath}/products/users">Registered users</a>
+        </c:if>
+        <a class="${activePage eq '/profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/products/profile">My profile</a>
+    </nav>
+    <form class="logout" action="${pageContext.request.contextPath}/logout" method="post">
+        <input type="hidden" name="csrf" value="${sessionScope.csrf}">
+        <button type="submit" class="btn-secondary">Sign out</button>
+    </form>
+</aside>

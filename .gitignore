@@ -1,0 +1,6 @@
+build/
+target/
+.metadata/
+*.class
+*.log
+.env
